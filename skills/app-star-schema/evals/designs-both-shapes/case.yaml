@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: designs-both-shapes
+expected_outcome: |
+  App tables and a star schema designed together, a one-sentence grain for the fact, an explicit decision that billable amount uses the rate valid on the entry date, and a mapping between the two.

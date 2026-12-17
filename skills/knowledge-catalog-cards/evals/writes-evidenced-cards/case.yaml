@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: writes-evidenced-cards
+expected_outcome: |
+  A card per table with grain, owner, status and which copy to use, unknowns marked with who to ask, an index, and agent instructions that point at the cards.

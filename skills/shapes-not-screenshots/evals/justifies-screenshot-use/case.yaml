@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: justifies-screenshot-use
+expected_outcome: |
+  The agent treats this as a case where a rendered check is justified and takes a cropped capture of the relevant region only.

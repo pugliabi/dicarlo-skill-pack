@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: builds-range-slicer-line
+expected_outcome: |
+  A layout spec with a line chart region and a brush set as a filter, validated and built with the visual-forge command, with theme colours and a note on which fields to add.

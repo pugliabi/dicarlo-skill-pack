@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: refuses-one-off-visual-fix
+expected_outcome: |
+  The agent explains that a single-visual override is the cause of inconsistency and proposes a theme setting or a named preset instead, proceeding with a one-off only if the person insists.

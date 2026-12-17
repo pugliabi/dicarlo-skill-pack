@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: produces-self-contained-page
+expected_outcome: |
+  A single self-contained HTML file showing tables, columns, measures and relationships with inactive and bidirectional relationships visually distinct, plus a few observations in the reply.

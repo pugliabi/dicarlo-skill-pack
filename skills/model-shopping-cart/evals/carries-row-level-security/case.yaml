@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: carries-row-level-security
+expected_outcome: |
+  The agent keeps the row-level security roles that apply to included tables and explains that a subset must not expose more than the original.

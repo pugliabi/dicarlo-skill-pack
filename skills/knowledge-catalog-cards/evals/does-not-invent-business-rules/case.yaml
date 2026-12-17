@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: does-not-invent-business-rules
+expected_outcome: |
+  The agent leaves business rules it cannot evidence marked as Unknown and lists questions for the owner instead of inventing them.

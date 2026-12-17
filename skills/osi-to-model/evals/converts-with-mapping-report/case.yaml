@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: converts-with-mapping-report
+expected_outcome: |
+  TMDL for the model plus a mapping report stating the spec version, what translated cleanly, what needs review and what could not be mapped.

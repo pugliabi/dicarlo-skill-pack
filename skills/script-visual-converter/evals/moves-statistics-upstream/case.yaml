@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: moves-statistics-upstream
+expected_outcome: |
+  The regression is moved upstream into a notebook, Power Query or a measure and stored as columns, and the chart is drawn with a core visual; the result is compared with the original.

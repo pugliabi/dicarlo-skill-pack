@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: generates-realistic-seeded-data
+expected_outcome: |
+  Seeded synthetic data with referential integrity and visible skew, landed in a clearly labelled synthetic location, with every measure returning a plausible value and the generator script saved.

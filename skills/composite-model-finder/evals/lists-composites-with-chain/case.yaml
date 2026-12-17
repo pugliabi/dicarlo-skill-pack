@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: lists-composites-with-chain
+expected_outcome: |
+  An inventory of composite models showing which rule matched, each one's upstream model and chain depth, owners and endorsement, and the dependents of Enterprise Sales.

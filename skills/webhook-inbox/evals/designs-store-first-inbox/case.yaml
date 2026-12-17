@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: designs-store-first-inbox
+expected_outcome: |
+  A design with a receiver that verifies signatures, an append-only raw table, duplicate handling by event id, typed tables derived downstream, a dead-letter path and a replay method.

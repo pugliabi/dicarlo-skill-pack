@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: goes-back-a-pass-on-layout-change
+expected_outcome: |
+  The agent updates the layout sketch and decisions file first, then rebuilds from that, instead of only patching the finished report.

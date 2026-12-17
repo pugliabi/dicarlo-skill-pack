@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: reports-with-definitions-and-caveats
+expected_outcome: |
+  Figures taken from the agent-ops metrics command with the as-of day, agents, automations and unreviewed identities reported separately, and caveats about mixed identities.

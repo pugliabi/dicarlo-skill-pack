@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: names-existing-alternative
+expected_outcome: |
+  The agent points out that existing form tools or a simple form and table may already do this before specifying a new app.

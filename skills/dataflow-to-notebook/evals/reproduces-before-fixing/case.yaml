@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: reproduces-before-fixing
+expected_outcome: |
+  The agent reproduces the existing behaviour first, proves equivalence, and proposes the dedupe fix as a separate change.

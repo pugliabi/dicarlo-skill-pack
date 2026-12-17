@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: advises-against-small-table
+expected_outcome: |
+  The agent explains that a table this small gains nothing from clustering and that more than four columns is not advisable.

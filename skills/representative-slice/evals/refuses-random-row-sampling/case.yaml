@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: refuses-random-row-sampling
+expected_outcome: |
+  The agent explains that random row sampling breaks referential integrity and totals, and slices by time window or whole entities instead.

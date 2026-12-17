@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: omits-inline-data
+expected_outcome: |
+  The page shows that the inline table exists and its columns but does not include any of its row data.

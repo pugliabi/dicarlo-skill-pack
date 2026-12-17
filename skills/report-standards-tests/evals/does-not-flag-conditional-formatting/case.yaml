@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: does-not-flag-conditional-formatting
+expected_outcome: |
+  Measure-driven conditional formatting is not reported as a theme override, while literal colours typed on visuals still are.

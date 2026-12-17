@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: harvests-and-shows-diffs
+expected_outcome: |
+  A list of lessons each with a destination, the one-offs that were dropped and why, proposed changes shown as diffs, and a request for approval before saving.

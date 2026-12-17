@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: diagnoses-with-evidence
+expected_outcome: |
+  A report naming the failing cell, the originating error, the failure class, the cause with evidence, a minimal fix as a diff, and whether a re-run is safe.

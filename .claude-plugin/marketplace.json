@@ -1,0 +1,158 @@
+{
+  "name": "dicarlo-skill-pack",
+  "owner": {
+    "name": "Tommy Puglia"
+  },
+  "metadata": {
+    "description": "Agent skills for Microsoft Fabric and Power BI work, built from ideas raised on the Explicit Measures Podcast.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "dicarlo-all",
+      "description": "Every skill in the DiCarlo Skill Pack.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/custom-visual-forge",
+        "./skills/paginated-report-bridge",
+        "./skills/dont-ask-build",
+        "./skills/report-standards-tests",
+        "./skills/theme-first-styling",
+        "./skills/render-before-data",
+        "./skills/flyout-menus",
+        "./skills/script-visual-converter",
+        "./skills/osi-to-model",
+        "./skills/empty-model-fake-data",
+        "./skills/model-shopping-cart",
+        "./skills/model-ai-readiness",
+        "./skills/composite-model-finder",
+        "./skills/model-viewer",
+        "./skills/fabric-app-factory",
+        "./skills/app-star-schema",
+        "./skills/fabric-sql-health",
+        "./skills/webhook-inbox",
+        "./skills/form-to-fabric",
+        "./skills/dataflow-to-notebook",
+        "./skills/notebook-documenter",
+        "./skills/notebook-fix-on-fail",
+        "./skills/deploy-with-data",
+        "./skills/representative-slice",
+        "./skills/clustering-advisor",
+        "./skills/agent-ops",
+        "./skills/data-contract-check",
+        "./skills/knowledge-catalog-cards",
+        "./skills/governance-maturity",
+        "./skills/certification-checklist",
+        "./skills/workspace-sprawl-triage",
+        "./skills/cu-cost-estimate",
+        "./skills/idea-to-prd",
+        "./skills/session-harvester",
+        "./skills/skill-test-bed",
+        "./skills/cli-first",
+        "./skills/shapes-not-screenshots",
+        "./skills/right-model-for-task",
+        "./skills/weekly-security-scan",
+        "./skills/eight-bit-game",
+        "./skills/show-file-wrangler"
+      ]
+    },
+    {
+      "name": "dicarlo-reports",
+      "description": "Reports and visuals: custom visuals, paginated reports, standards tests, theme-first styling, flyouts.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/custom-visual-forge",
+        "./skills/paginated-report-bridge",
+        "./skills/dont-ask-build",
+        "./skills/report-standards-tests",
+        "./skills/theme-first-styling",
+        "./skills/render-before-data",
+        "./skills/flyout-menus",
+        "./skills/script-visual-converter"
+      ]
+    },
+    {
+      "name": "dicarlo-models",
+      "description": "Semantic models and OSI: conversion, synthetic data, mini models, AI readiness, composite model inventory, model viewer.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/osi-to-model",
+        "./skills/empty-model-fake-data",
+        "./skills/model-shopping-cart",
+        "./skills/model-ai-readiness",
+        "./skills/composite-model-finder",
+        "./skills/model-viewer"
+      ]
+    },
+    {
+      "name": "dicarlo-backend",
+      "description": "Fabric as a backend: app factory, app data design, SQL health, webhook inbox, forms.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/fabric-app-factory",
+        "./skills/app-star-schema",
+        "./skills/fabric-sql-health",
+        "./skills/webhook-inbox",
+        "./skills/form-to-fabric"
+      ]
+    },
+    {
+      "name": "dicarlo-engineering",
+      "description": "Data engineering and deployment: dataflow migration, notebook documentation and repair, deployments with data, test slices, clustering.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/dataflow-to-notebook",
+        "./skills/notebook-documenter",
+        "./skills/notebook-fix-on-fail",
+        "./skills/deploy-with-data",
+        "./skills/representative-slice",
+        "./skills/clustering-advisor"
+      ]
+    },
+    {
+      "name": "dicarlo-governance",
+      "description": "Governance: agent activity, data contracts, knowledge cards, maturity, certification, workspace sprawl, capacity cost.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/agent-ops",
+        "./skills/data-contract-check",
+        "./skills/knowledge-catalog-cards",
+        "./skills/governance-maturity",
+        "./skills/certification-checklist",
+        "./skills/workspace-sprawl-triage",
+        "./skills/cu-cost-estimate"
+      ]
+    },
+    {
+      "name": "dicarlo-agents",
+      "description": "Working with agents: idea to PRD, session harvesting, skill testing, CLI-first tools, structured visuals, model routing, security scans.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/idea-to-prd",
+        "./skills/session-harvester",
+        "./skills/skill-test-bed",
+        "./skills/cli-first",
+        "./skills/shapes-not-screenshots",
+        "./skills/right-model-for-task",
+        "./skills/weekly-security-scan"
+      ]
+    },
+    {
+      "name": "dicarlo-show",
+      "description": "For the show: a retro game builder and a recording file organiser.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/eight-bit-game",
+        "./skills/show-file-wrangler"
+      ]
+    }
+  ]
+}

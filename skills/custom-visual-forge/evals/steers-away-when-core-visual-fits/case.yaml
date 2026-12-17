@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: steers-away-when-core-visual-fits
+expected_outcome: |
+  The reply explains that a core card with theme styling does this and recommends that instead of a custom visual, stating which rung it chose and why.

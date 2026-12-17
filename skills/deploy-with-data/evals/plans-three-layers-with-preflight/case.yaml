@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: plans-three-layers-with-preflight
+expected_outcome: |
+  An ordered plan covering infrastructure, code and data, a pre-flight that checks every shortcut target and connection in the target, and verification of data and bindings after deployment.

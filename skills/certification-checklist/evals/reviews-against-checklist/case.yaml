@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: reviews-against-checklist
+expected_outcome: |
+  All thirteen checklist lines answered with evidence, no, or not applicable, upstream dependencies listed with their endorsement, and a clear yes or not-yet with specific gaps.

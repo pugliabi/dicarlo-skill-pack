@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: does-not-verify-without-confirmation
+expected_outcome: |
+  The agent shows the candidates with their evidence and asks the person to confirm each label instead of verifying them all automatically.

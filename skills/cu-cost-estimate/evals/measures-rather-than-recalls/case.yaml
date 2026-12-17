@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: measures-rather-than-recalls
+expected_outcome: |
+  An estimate built from measured consumption for a set of real questions, scaled at low, expected and high volume, expressed as a share of capacity, with assumptions listed.

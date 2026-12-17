@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: captures-questions-then-prd
+expected_outcome: |
+  A five-line reflection confirmed with the person, questions asked one at a time, then a PRD with an out-of-scope list and success measure, a task list with checks, and a stop for approval.

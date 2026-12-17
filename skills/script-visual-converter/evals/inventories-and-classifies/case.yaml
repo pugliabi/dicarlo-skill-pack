@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: inventories-and-classifies
+expected_outcome: |
+  A migration table with one row per script visual showing what each draws and computes and its proposed replacement, with the retirement date checked against current Microsoft documentation.

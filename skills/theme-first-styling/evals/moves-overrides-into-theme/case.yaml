@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: moves-overrides-into-theme
+expected_outcome: |
+  An audit of existing visual-level formatting, the style written into the theme file with colours named by role, and overrides removed from the visuals.

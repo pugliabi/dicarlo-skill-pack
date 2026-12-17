@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: stops-without-owner
+expected_outcome: |
+  The agent raises the missing owner as the main finding and asks for a named owner before setting up notifications.
