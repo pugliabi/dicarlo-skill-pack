@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: converts-image-once
-expected_outcome: |
-  The image is read once into a diagram-as-code source, shown back for correction with unreadable parts flagged, and further edits are made to that source rather than by re-reading the image.

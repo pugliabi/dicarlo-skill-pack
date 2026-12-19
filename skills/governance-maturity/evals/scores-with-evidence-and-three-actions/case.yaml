@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: scores-with-evidence-and-three-actions
-expected_outcome: |
-  A score per area on the 100 to 500 scale with the evidence actually seen, and exactly three next actions each with an owner, a date and an effort.

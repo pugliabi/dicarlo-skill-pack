@@ -21,11 +21,11 @@ For the same set of business questions, the cost of answering them by:
 
 1. **Collect the questions.** Ten to twenty real ones, in the words people use. Include simple lookups and a few hard ones. Estimates built on three easy questions flatter the AI feature.
 2. **Estimate the volume.** How many people, how many questions per person per week. Get a low, expected and high figure. Volume is the number that decides the answer, and it is the one people guess worst.
-3. **Measure option A.** In a test window with little else running, ask each question through the feature. Then read the consumption for those operations from the capacity's metrics, matching by time and item. Record units per question. Note the spread: complex questions can cost many times a simple one, and follow-up turns add up.
+3. **Measure option A.** In a test window with little else running, ask each question through the feature. Then read the consumption for those operations from the capacity's metrics, matching by time and item. The documentation names the operation the AI charge appears under, and says whether the queries the feature runs are billed separately under the engine that ran them; count both. Record units per question in `measurements.csv` (one row per question per option, with how and when it was measured). Note the spread: complex questions can cost many times a simple one, and follow-up turns add up.
 4. **Measure option B.** For the same questions, identify the visual or page that answers each, and measure the query cost of rendering it the same way. Add a build estimate in hours for anything that does not yet exist.
 5. **Measure or estimate option C,** if relevant: the model queries the external agent runs, plus its subscription cost outside Fabric.
-6. **Scale to a month** at low, expected and high volume.
-7. **Put it against the capacity.** What share of the capacity's daily allowance does each option use at each volume? Would it push the capacity toward throttling at peak hours? This is usually more useful than a currency figure.
+6. **Scale to a month** at low, expected and high volume. Put the users, the three volumes, the capacity's size and where you read it, the peak window and the build estimate in `scenario.json`, then run `python scripts/cu_compare.py --measurements measurements.csv --scenario scenario.json`. The script holds no rates and no prices; every figure it prints comes from those two files.
+7. **Put it against the capacity.** What share of the capacity does each option use at each volume? Would it push the capacity toward throttling at peak hours? This is usually more useful than a currency figure. The script prints both shares, and warns when one option was measured on fewer questions than another, which makes them incomparable. How a kind of operation is smoothed over time decides whether the peak or the daily total matters; read that in the current documentation.
 8. **Report** with every assumption visible.
 
 ## Report format
@@ -54,7 +54,7 @@ Not measured: <anything you could not isolate>
 
 ## Rules
 
-- **Measured or cited, never recalled.** If you could not measure something, say "not measured" and do not fill the gap with a remembered rate.
+- **Measured or cited, never recalled.** If you could not measure something, say "not measured" and do not fill the gap with a remembered rate. Asked for a quick number with nothing measured, do not give one from memory: open the consumption page in the current documentation, quote what it says with the date you read it, say that the real cost depends on how long the prompts and answers are, and offer to measure.
 - **State the date.** Consumption and pricing change; an estimate is a snapshot.
 - **Include the human cost** of building and maintaining reports. Leaving it out biases toward option B.
 - **Do not extrapolate from one question.** Use the median and show the range.

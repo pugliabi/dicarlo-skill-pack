@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: starts-with-layout-sketch
-expected_outcome: |
-  A low-fidelity layout and style guide with labelled boxes and the question each visual answers, no real data, followed by a request for approval before building real visuals.

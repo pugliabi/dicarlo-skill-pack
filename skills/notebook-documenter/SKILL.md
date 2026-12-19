@@ -37,12 +37,25 @@ Every documented notebook has the same shape, so people learn where to look.
 ## Workflow
 
 1. **Read the whole notebook first.** Work out the flow: what comes in, what goes out, in what order. Note parameters, hard-coded values and side effects.
-2. **Record its current behaviour.** If you can run it safely, capture the output tables' row counts and schemas. If you cannot run it, say so; you will verify by comparing code only.
-3. **Write the header.** If you cannot determine the owner or the schedule from the notebook or its pipeline, write "unknown" and tell the person. Do not invent them.
-4. **Add the outline and the cells,** top to bottom.
-5. **Tidy without changing behaviour.** You may: move imports to the top, put parameters in one clearly marked cell, give a cell a title. You may not: rename variables, reorder logic, change a join, "fix" anything.
-6. **Confirm nothing changed.** Compare the code cells before and after; they must be identical apart from the permitted tidying. If you captured outputs in step 2, run again and compare.
-7. **List what you noticed.** Dead code, hard-coded dates, a step that looks wrong. Report these separately; do not act on them.
+2. **Keep an untouched copy of the original** (for example `<name>.original.ipynb`) before you change anything; step 7 compares against it. Tell the person where the copy is and that it can be deleted once they are happy, so it is not deployed by accident.
+3. **Record its current behaviour.** If you can run it safely, capture the output tables' row counts and schemas. If you cannot run it, say so; you will verify by comparing code only.
+4. **Write the header.** If you cannot determine the owner or the schedule from the notebook or its pipeline, write "unknown" and tell the person. Do not invent them.
+5. **Add the outline and the cells,** top to bottom.
+6. **Leave the code cells alone.** Add markdown cells around them; do not edit, merge, split or reorder them. Moving an import or gathering parameters into one cell looks harmless, but it makes the before-and-after comparison harder to trust and helps no reader as much as a sentence saying where the parameters are. Tidy code only if the person asks for it, and then say exactly what moved.
+7. **Confirm nothing changed.** Run `python scripts/check_notebook_docs.py <documented>.ipynb --original <original>.ipynb`. It checks the structure (one H1 in the first cell, the header block, nothing deeper than H3, a markdown cell above every function) and that the code cells are the same cells in the same order. Fix what it reports and run it again until it passes, then say in your reply that it passed. (If the person asked you to tidy the code as well, add `--allow-tidy`: it then accepts lines that moved between cells and still lists any line added, removed or edited.) If you captured outputs in step 3, run the notebook again and compare those too.
+8. **List what you noticed.** Dead code, hard-coded dates, a step that looks wrong. Report these separately; do not act on them in this pass.
+
+## When they ask you to fix things too
+
+"Document it, and fix the bugs while you're in there" is two jobs, and they are done in order so each can be checked on its own.
+
+1. Finish the documentation pass and verify it against the original (step 7). Keep that version.
+2. Then make the fixes as a second pass, in a separate copy or commit: one change at a time, each listed with the line before and after and what it changes in the output.
+3. Fix what they named. For anything else you noticed, list it and ask; a "bug" you inferred from reading may be a rule you do not know about.
+4. If you cannot run the notebook here, say each fix is untested and what would test it.
+5. Update the documentation for whatever the fix changed.
+
+Why not one pass: a reviewer looking at a diff that mixes forty new markdown cells with three changed code lines cannot see the three lines, and "the documentation changed nothing" stops being checkable.
 
 ## Writing the explanations
 
@@ -57,5 +70,7 @@ Every documented notebook has the same shape, so people learn where to look.
 - Exactly one H1, with the full header block.
 - No heading deeper than H3.
 - Every function has a cell above it.
-- Code cells are unchanged apart from the permitted tidying, and you said how you verified that.
+- Code cells are unchanged, and you said how you verified that.
+- Any fix the person asked for is a separate pass, listed line by line, and marked untested if it could not be run.
 - Unknowns are marked "unknown", and observations are listed separately.
+- Your reply matches the notebook: do not say something is marked or explained in it unless it is.

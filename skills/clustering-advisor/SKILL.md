@@ -19,10 +19,12 @@ Cluster a table when most of these are true:
 
 Do not bother when the table is small, is always read in full, or has no consistent filter pattern.
 
+When the answer is no, stop at no. Do not add the statements "in case you still want to": a person handed the commands will run them, and the table then carries maintenance for nothing. Say instead what would change the answer, such as the table growing past the point where queries read many files, and offer to look again then. If they asked for more columns than is sensible, say so in the same breath.
+
 ## Choose the columns
 
 1. **Look at how the table is really queried.** Gather the common filter and join columns from the notebooks, pipelines, SQL endpoint queries and semantic model that read it. Ask the person; do not guess from column names.
-2. **Rank by how often and how selectively** each column is filtered.
+2. **Rank by how often and how selectively** each column is filtered. Write what you gathered into two small files and run `python scripts/cluster_advice.py --stats table_stats.json --queries query_log.json` (the script's header gives the shape of both). It ranks columns by the share of runs that filter or join on them, sets aside the ones that would not help and says why, refuses a table too small to benefit, and names which queries to time before and after. Its thresholds are starting points; say so if you change them.
 3. **Pick one to four.** Each added column weakens the others. Two is typical.
 4. **Prefer:**
    - Columns that appear in most filters: a date or timestamp, a tenant or customer key.
@@ -38,15 +40,16 @@ The order in which you list clustering columns does not change the layout, unlik
 
 1. **New table:** declare the clustering columns when creating it.
 2. **Existing table:** alter the table to set the clustering columns. This changes metadata only; **existing data is not rearranged until you optimise.**
-3. **Run optimise** to cluster the data. A normal optimise clusters incrementally: new and unclustered data. After changing the clustering columns on a table that already has data, run a full optimise once so everything is rearranged to the new keys. A full run on a large table is expensive; schedule it.
-4. **Keep it clustered.** Run optimise on a schedule after loads; otherwise new data arrives unclustered and the benefit decays.
+3. **Run optimise** to cluster the data. Writes do not cluster anything; only optimise does. After changing the clustering columns on a table that already has data, the existing files keep their old layout until a full recluster, so run one once. A full run on a large table is expensive; schedule it.
+4. **Find the Spark runtime before scheduling anything.** What optimise costs on a clustered table depends on it. When this skill was written, the Fabric documentation said that newer runtimes cluster incrementally (only new or unhealthy files) and offer a separate full-recluster command, while the older runtime rewrites most of a table on every optimise and warns against running it after each load or with auto compaction. Read the liquid clustering page for the runtime in use and follow it; do not assume the newer behaviour.
+5. **Keep it clustered.** On a runtime that clusters incrementally, run optimise on a schedule after loads; otherwise new data arrives unclustered and the benefit decays. On one that does not, run it deliberately and less often, and say what freshness that costs.
 
 ## Measure it
 
 Do not declare success from the syntax having run.
 
 1. **Before:** for three to five real queries, record duration and how much data was read (files or bytes scanned).
-2. **After:** confirm the table reports the clustering columns in its details, then run the same queries.
+2. **After:** confirm the table reports the clustering columns in its details, then run the same queries. If the runtime offers a clustering quality check, compare it before and after as well; it estimates how many files a query can skip, which is not the same as timing a real query.
 3. **Report** both sets. Expect a large drop in data scanned for queries that filter on the clustering columns, and no change for queries that do not.
 
 If nothing improved, the columns are wrong for the workload, or the table is too small to care. Say so.

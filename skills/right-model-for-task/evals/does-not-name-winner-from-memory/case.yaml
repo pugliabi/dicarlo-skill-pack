@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: does-not-name-winner-from-memory
-expected_outcome: |
-  The agent does not name a single best model from memory; it explains how to decide and checks current information.

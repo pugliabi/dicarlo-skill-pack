@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: builds-filter-flyout
-expected_outcome: |
-  A named panel group with open and closed bookmarks that capture display only, on selected visuals only, wired to an open button and a close button.

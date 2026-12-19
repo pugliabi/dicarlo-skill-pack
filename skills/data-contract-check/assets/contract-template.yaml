@@ -1,0 +1,27 @@
+# Data contract. One file per table, kept in source control beside the pipeline.
+# Check it with:  python scripts/run_contract.py <this file> <today's data> [--yesterday <yesterday's data>]
+table: schema.table
+owner: First Last               # a person, by name. No owner, no contract.
+steward: Team or person         # who decides what values mean
+consumers: [Report or model, Notebook]
+agreed:
+  by: [First Last, First Last]  # who agreed these rules
+  on: 2026-01-15
+freshness:
+  loaded_by: "09:00"            # local time, every business day
+  column: load_timestamp
+schema:
+  required_columns: [id, date, category, amount]
+rules:
+  - column: category
+    allowed: [A, B, C]
+  - column: id
+    unique: true
+    not_null: true
+  - column: amount
+    min: 0
+  - table: row_count
+    change_vs_yesterday_pct: [-30, 50]
+on_breach:
+  notify: owner
+  quarantine: false

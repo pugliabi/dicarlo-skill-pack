@@ -9,7 +9,9 @@ Agents build exactly what they are told, fast. That makes the telling the bottle
 
 ## Step 1: Capture
 
-Let the person talk or paste, however messy. Do not interrupt to tidy. Then reflect it back in five lines:
+Let the person talk or paste, however messy. Do not interrupt to tidy. Then reflect it back, sized to what they gave you.
+
+**A rambling or spoken idea** gets five short lines:
 
 - **The problem** as you understood it.
 - **Who has it.**
@@ -17,7 +19,14 @@ Let the person talk or paste, however messy. Do not interrupt to tidy. Then refl
 - **What you think is out of scope.**
 - **What is unclear.**
 
-Ask: "Is that right?" Fix it before going further. If the reflection is wrong, every later step is too.
+Then ask: "Is that right?" and stop. Fix it before going further. If the reflection is wrong, every later step is too.
+
+**A request that is already one clear sentence** gets one sentence back, not five bullets. Reflecting a clear request at length only delays the useful part.
+
+Two things apply to both:
+
+- **If something that already exists probably does most of this, say that first.** It is the most useful thing you can tell someone before they build. Name the tool, say in a line how it would cover the need, and make your one question "what does that not do for you?" Do not hold this back until the summary is confirmed.
+- **Reflect only what they said.** If you add a consequence or a motive they did not mention ("so follow-ups go out late"), mark it as your guess. An invented detail that goes unchallenged becomes a requirement.
 
 ## Step 2: Question, one decision at a time
 
@@ -35,7 +44,7 @@ Stop when you could explain the product to a stranger and answer their obvious q
 
 ## Step 3: Write the PRD
 
-One to two pages. Plain language. This structure:
+One to two pages. Plain language. Save it as a file (`prd-<name>.md`) so it outlives the chat. A blank copy of this structure, with the tables for users, data, risks, decisions and tasks, is in `assets/prd-template.md`:
 
 ```markdown
 # <Name>
@@ -87,13 +96,14 @@ Present the PRD and the task list and **wait for approval.** Do not start buildi
 
 - **Do not design the solution in step 1.** Understand the problem first.
 - **Cut scope without being asked.** Version one should be smaller than the person expects. Move the rest to "later" in writing so it is not lost.
-- **Name what already exists.** If a tool or report does 80% of this, say so before anyone builds the other 100%.
+- **Name what already exists, early.** If a tool or report does 80% of this, say so in your first reply, before anyone specifies the other 100%.
 - **Record decisions with reasons.** Later sessions, and other agents, need the why.
 - **If the idea is really several projects,** say so and pick one to take through the process.
 
 ## Check before you finish
 
-- The reflection in step 1 was confirmed.
+- The reflection in step 1 was confirmed, and was no longer than the idea needed.
+- Anything that already exists and covers most of the need was named in the first reply.
 - Questions were asked one at a time, and each decision is recorded with its reason.
 - The PRD has an explicit out-of-scope list and a measurable success statement.
 - Every task has a check, and the first usable slice is marked.

@@ -23,8 +23,8 @@ Record which rule matched. They carry different risks.
 2. **Collect model metadata.** Use whichever route this session supports, and check the current documentation for the exact calls:
    - **Metadata scan** through the admin scanning interface, including data sources and table details. Fastest at tenant scale.
    - **Model definitions** read per model: look at each table's partition mode and source expression.
-3. **Classify each model** against the three rules. For a connection to another model, resolve which model it is (workspace and name).
-4. **Build the chain.** For every composite, follow the upstream model. Record depth: 1 if it sits on a plain model, 2 if it sits on another composite, and so on.
+3. **Classify each model** against the three rules. When the definitions are on disk as TMDL, one folder per workspace (`<workspace>/<model>.SemanticModel`), run `python scripts/find_composites.py <export folder> --inventory inventory.json --scope <workspaces> --focus "<model about to change>"`. It reads every model's partitions and source expressions, applies the three rules, and resolves which model each connection points at. The inventory is a JSON list of every model with workspace, name, owner, endorsement and report count; build it from the scan or the workspace listing, and mark a model you could not export as `"readable": false` so it is reported, not skipped.
+4. **Build the chain.** For every composite, follow the upstream model. Record depth: 1 if it sits on a plain model, 2 if it sits on another composite, and so on. `--focus` lists everything built on one model, directly or through another, including models outside the workspaces the person named. Someone about to change a shared model needs those most.
 5. **Add context.** Owner or last modifier, endorsement (certified, promoted, none), number of reports using it, and last refresh.
 6. **Flag the risky ones** (below) and report.
 

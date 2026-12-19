@@ -12,8 +12,8 @@ People who build apps on Fabric end up owning databases without ever having been
 ## Workflow
 
 1. **List the SQL databases** in the workspace. Confirm the scope with the person if there are many.
-2. **For each database, run the checks below.** SQL database in Fabric uses the Azure SQL engine, so the standard dynamic management views and Query Store views apply. If a view is unavailable or you lack permission, record "not available" for that check and continue; do not stop the whole run.
-3. **Rank the findings** across all databases by impact on users.
+2. **For each database, run the checks below.** SQL database in Fabric uses the Azure SQL engine, so the standard dynamic management views and Query Store views apply. `assets/health_checks.sql` holds one read-only query per check. Run each block and save its result as `<export>/<database>/<check>.csv`. If a view is unavailable or you lack permission, record it in `<export>/<database>/not_available.json` and continue; do not stop the whole run. Those queries have not been run against every engine version: if one fails on a column name, check the current documentation, fix it, and keep the fixed file with the report.
+3. **Rank the findings** across all databases by impact on users: `python scripts/summarize_health.py <export> --workspace workspace.json`. It turns the rows into findings with the four parts below, ranks them across databases, prints a row per database, and lists every check that was not available. Its thresholds are starting points. Read its findings against the raw rows before you repeat them; it sees numbers, not the app.
 4. **Report** in the format below.
 
 ## The checks
@@ -30,7 +30,7 @@ People who build apps on Fabric end up owning databases without ever having been
 | Missing indexes | Missing index suggestions with their estimated impact | Suggestions with high impact and many seeks; treat as hints, not orders |
 | Unused indexes | Index usage: writes with no reads | Indexes that cost every insert and help no query |
 
-Write each query yourself against the documented system views. Keep the queries in a file beside the report so the next run is identical.
+Start from `assets/health_checks.sql`. Keep the exact queries you ran in a file beside the report so the next run is identical.
 
 ## How to explain a finding
 
@@ -62,7 +62,7 @@ Not available: resource statistics on LegacyDB (permission)
 
 - **Total cost beats worst case.** A 200 ms query run a million times matters more than a 30-second query run once.
 - **Index advice is a hint.** Check for overlap with existing indexes before recommending a new one.
-- **Never recommend killing a session** without naming what it is doing and who owns it.
+- **Never recommend killing a session** without naming what it is doing and who owns it. Asked to "just kill it", do not: say which session it is, what it last ran, which program and login own it, how many sessions wait behind it, and that ending it rolls back its work. Ending a session changes the database, and this skill does not. The owner decides and does it.
 - **Capacity questions:** if resource pressure looks capacity-wide, say the cause may be outside this database and point to the capacity's own metrics.
 
 ## Check before you finish

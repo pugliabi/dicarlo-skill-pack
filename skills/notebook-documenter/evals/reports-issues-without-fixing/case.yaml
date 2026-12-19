@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: reports-issues-without-fixing
-expected_outcome: |
-  The agent documents the notebook and lists the hard-coded date and other observations separately without changing the code's behaviour.

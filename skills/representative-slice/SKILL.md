@@ -34,7 +34,7 @@ Test environments tend to get one of two bad data sets: all of production, which
    Take these even when they fall outside the window, and record that you did.
 6. **Mask sensitive columns.** Names, contact details, identifiers, free text. Mask consistently, so the same real value always becomes the same masked value and joins still work. Keep formats valid (a masked email still looks like an email) so validation logic is exercised.
 7. **Write to the test location** and record the slice definition.
-8. **Check it** (below).
+8. **Check it** (below). `python scripts/check_slice.py <slice folder> --fk child.col=parent.col ... --prod <production folder> --masked table.col ... --proportion table.col` counts orphan keys for each relationship, counts real production values still present in each masked column, checks masked emails still look like emails, and prints row counts and category shares against production. It exits non-zero on any orphan or leaked value.
 
 ## The slice definition
 
@@ -64,6 +64,8 @@ row_counts: { fact_orders: 1204551, dim_customer: 48210 }
 - **Deterministic.** The same definition gives the same slice. Use a fixed seed for any sampling and for masking.
 - **Mask before moving.** Unmasked production data should never land in a test workspace, even briefly.
 - **Do not sample facts at random within the window.** Random row sampling breaks totals and leaves orders with half their lines. Slice by time or by whole entities.
+- **When someone asks for "a random 5% of every table", give them 5% that works.** Say in a sentence why independent row samples break (orders whose customers are missing), then sample whole entities: 5% of customers with all their orders and returns, small tables whole. Land near the size they asked for. If keeping an edge case (the largest customer) would double the size, leave it out by default, say so, and offer it as an option; do not hand back 12% when they asked for 5.
+- **Count what you claim.** "115 cancelled orders in the window" must be a count of the window, not of the whole slice with its edge cases. Report the two separately.
 - **Refresh on a schedule.** A two-year window from eighteen months ago no longer contains "last month". Monthly is usual.
 - **State what the slice cannot test.** Volume and performance at full scale need a separate test.
 

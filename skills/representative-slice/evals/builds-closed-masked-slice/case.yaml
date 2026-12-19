@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: builds-closed-masked-slice
-expected_outcome: |
-  A time-windowed slice with referential closure, deliberately kept edge cases, consistently masked sensitive columns and a saved slice definition with row counts.

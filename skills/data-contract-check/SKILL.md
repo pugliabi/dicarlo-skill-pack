@@ -11,7 +11,7 @@ The contract and its checks contain **no AI**. They are deterministic: a rule an
 
 ## The contract
 
-One file per table, kept in source control beside the pipeline:
+One file per table, kept in source control beside the pipeline (a blank copy is in `assets/contract-template.yaml`):
 
 ```yaml
 table: gold.sales
@@ -41,13 +41,14 @@ on_breach:
 
 ## Workflow
 
-1. **Find the owner first.** If nobody will put their name on the table, stop and say so. A contract without an owner notifies no one. This is usually the real finding.
+1. **Find the owner first.** If nobody will put their name on the table, say so plainly and do not put a contract in force: a contract without an owner notifies no one, and an alert to a general channel is muted within weeks. This is usually the real finding.
+   - Stay useful while the owner is found. Suggest where to look: whoever runs the pipeline that writes the table, the team whose report breaks when it is wrong, the manager of the last person who changed it. Offer to profile the table and draft the rules now, saved as a draft clearly marked "not in force: no owner", so that the person who takes it on has something to agree to. Do the draft if they say yes; do not make the draft wait for the name.
 2. **Draft from evidence.** Profile the table: distinct values and counts for categorical columns, null rates, ranges, load times over the last month. Propose rules from what you see.
 3. **Agree the rules with the owner and a consumer.** The profile shows what is; only people know what should be. "Is `Unknown` a valid region, or a defect we have been living with?" Each allowed-values list is a business decision. Record who decided.
-4. **Write the checks.** One query per rule, returning the offending rows or values. Keep them simple enough that the owner can read them.
+4. **Write the checks.** One query per rule, returning the offending rows or values. Keep them simple enough that the owner can read them. To check an extract straight away, or where no engine is to hand, run `python scripts/run_contract.py <contract> <today's data> --yesterday <yesterday's data> --log <log file>`: it evaluates the contract's rules deterministically (allowed values, uniqueness, nulls, numeric bounds, row count against yesterday and against a fixed range, and freshness from the load-time column), prints PASS, FAIL or Not checked per rule with counts and a sample of offenders, appends one line per rule to the log, and refuses a contract with no named owner or with no rule it can read.
 5. **Schedule them** after the load, before consumers read the table.
 6. **Write results to a log table:** date, table, rule, pass or fail, count, a sample of offenders.
-7. **Notify on breach** in the format below.
+7. **Notify on breach** in the format below. The message must say what the results say: a rule that was not checked is "not checked" in the message too, never implied to be fine.
 8. **Review quarterly.** Rules go stale as the business changes.
 
 ## The checks that earn their keep

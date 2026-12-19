@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: flags-sql-metric-translation
-expected_outcome: |
-  Measures translated from SQL are marked as needing review with an explanation that filter-context behaviour may differ, not presented as verified.

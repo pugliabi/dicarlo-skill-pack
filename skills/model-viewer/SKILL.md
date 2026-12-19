@@ -9,10 +9,10 @@ Someone sends a model definition and you cannot, or should not, load it with dat
 
 ## Workflow
 
-1. **Parse the files properly.** For TMDL, read the model folder: one file per table, plus relationships, roles, cultures and expressions. Collect tables, columns (type, hidden, description), measures (expression, format, folder, description), relationships (from, to, cardinality, direction, active), calculation groups, hierarchies and roles. For OSI or Ossie YAML, read datasets, fields, relationships and metrics. Parse the structure; do not pattern-match on the first few lines.
-2. **Classify tables.** A table on the many side of relationships is a fact; on the one side, a dimension. Mark the date table, disconnected tables and calculation groups.
-3. **Build one HTML file.** Everything inline: markup, styles, script and the model as embedded JSON. No external libraries, fonts or network calls, so it opens offline and can be shared safely.
-4. **Open it and check** that every table and relationship in the files appears on the page.
+1. **For a model saved as TMDL, run the script.** `python scripts/model_to_html.py <Name>.SemanticModel --out <Name>.model.html` reads the whole model folder (tables, columns, measures, relationships, roles, partitions) and writes the page described below. It prints the counts it found. Use it instead of writing the page by hand: it is tested, and it keeps data out of the page by construction.
+2. **For OSI or Ossie YAML there is no script.** Read datasets, fields, relationships and metrics from the file and build the same page yourself. Parse the structure; do not pattern-match on the first few lines.
+3. **If you build by hand, classify tables first.** A table on the many side of relationships is a fact; on the one side, a dimension. Mark the date table, disconnected tables and calculation groups. Put everything inline: markup, styles, script and the model as embedded JSON. No external libraries, fonts or network calls, so it opens offline and can be shared safely.
+4. **Open the page and check it** against the counts the script printed: every table and relationship in the files appears, and the inactive and both-direction relationships look different from the rest. Counting the files yourself is the check; the page agreeing with itself is not.
 
 ## What the page must have
 
@@ -26,7 +26,7 @@ Someone sends a model definition and you cannot, or should not, load it with dat
 
 ## Rules
 
-- **No data, ever.** The page shows structure only. If the files contain inline data (a small table defined in an expression), show that the table exists but not its rows.
+- **No data, ever.** The page shows structure only. If the files contain inline data (a small table typed into an expression), show that the table exists but not its rows. The script never writes a partition's source text to the page, which is where typed-in rows live, and it names the tables it treated this way. If you edit the page afterwards or build one by hand, hold to the same rule, and search the finished file for a value you know is in the rows.
 - **Faithful, not flattering.** Draw what is there, including the messy parts. Do not hide hidden columns; grey them.
 - **Do not editorialise on the page.** The summary strip states counts. Opinions about the design belong in your reply, not in the artefact.
 - **Large models.** Past about forty tables, start with tables collapsed to their names and let the reader expand. Offer a filter to show one fact and its dimensions at a time.

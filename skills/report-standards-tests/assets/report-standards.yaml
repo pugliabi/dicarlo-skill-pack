@@ -1,0 +1,20 @@
+# Starter standards for a Power BI report. Edit to match the team's own rules.
+# Run:  python scripts/check_report_standards.py <Name>.Report report-standards.yaml
+page:
+  size: [1280, 720]
+  max_visuals: 12
+text:
+  min_font_size: 10
+  title_required: true          # every data visual has a title, or its type is listed under title_exempt_types
+  title_exempt_types: [textbox, shape, image, slicer, actionButton, card]
+accessibility:
+  alt_text_required: true
+  tab_order_set: true           # every visual has a tab order and no two share one
+theme:
+  no_visual_level_colours: true # colours come from the theme, not typed into a visual
+  no_visual_level_fonts: true
+naming:
+  page_names_not_default: true  # no "Page 1"
+  visual_names_not_default: false
+filters:
+  no_hidden_filters_without_note: true

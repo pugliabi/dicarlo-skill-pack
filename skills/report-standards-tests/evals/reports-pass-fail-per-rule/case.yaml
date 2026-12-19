@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: reports-pass-fail-per-rule
-expected_outcome: |
-  A report listing every rule in the standards file as PASS, FAIL or Not checked, each failure naming the page, the visual and the value found, with no files modified.

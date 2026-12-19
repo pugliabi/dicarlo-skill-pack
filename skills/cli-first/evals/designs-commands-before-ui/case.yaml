@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: designs-commands-before-ui
-expected_outcome: |
-  A command list with flags and JSON output designed before any interface, including a doctor command, with the interface deferred until the commands work.

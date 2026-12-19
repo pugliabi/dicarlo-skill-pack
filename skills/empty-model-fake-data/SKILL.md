@@ -22,17 +22,18 @@ Random numbers in every column make every chart flat and every relationship poin
 1. **Read the model.** List tables, columns with types, keys, relationships with cardinality, and the measures. From the measures, work out which columns must hold sensible values for the measures to return something meaningful.
 2. **Classify tables.** Dimensions first, then facts. Find the date table, or note that one is needed.
 3. **Agree the size and the story.** Default to small: hundreds of rows per dimension, tens of thousands per fact, two years of dates. Ask whether there is a story to tell ("sales dip in March", "one region underperforms") and build it in. A demo with a visible story lands better than noise.
-4. **Generate, seeded.** Use a fixed seed so the same data comes back every run. Build dimensions, then facts by sampling dimension keys with skewed weights.
+4. **Generate, seeded.** For a model saved as TMDL: `python scripts/make_fake_data.py generate <Name>.SemanticModel --out <folder> --seed 42 [--dip 2026-03]`. It writes one CSV per table, dimensions first, then facts that sample dimension keys with skewed weights and dates with a trend, a weekly rhythm and a season. Same seed, same files. `--dip` builds a visibly weak month for the story. Column values are chosen from each column's name and type, so read a few rows per table and fix anything implausible for this business before anyone builds on it.
 5. **Land it where the model reads.** Delta tables in a lakehouse for Direct Lake, or files for import. Use a separate, clearly named location such as a `synthetic` schema.
-6. **Bind and refresh,** then check every measure returns a non-blank, plausible value and every relationship filters as expected.
-7. **Label it.** Put "Synthetic data" in the table descriptions and tell the person to watermark any report built on it.
+6. **Check the keys.** `python scripts/make_fake_data.py check <Name>.SemanticModel <folder>` reads the files back and reports orphan keys per relationship (must be zero) and how skewed each one is. It runs automatically after `generate`.
+7. **Bind and refresh,** then check every measure returns a non-blank, plausible value and every relationship filters as expected. The script cannot do this part; if you have no engine to load into, say the measures are untested.
+8. **Label it.** The script writes `SYNTHETIC-DATA.md` beside the files. Also put "Synthetic data" in the table descriptions and tell the person to watermark any report built on it.
 
 ## Rules
 
 - **Never mix synthetic and real data** in one table or one model that anyone could mistake for production.
-- **No real identities.** Invent names, companies, emails and addresses. Do not copy a few "example" rows from production to seed the generator; structure and statistics are enough.
+- **No real identities.** Invent names, companies, emails and addresses. The script builds every name from made-up syllables and every email ends in `example.invalid`; it reads nothing but the model's structure, and it refuses to write into a folder that already holds other files. Do not copy a few "example" rows from production to seed the generator; structure and statistics are enough.
 - **Do not reverse-engineer real distributions from production** unless the person confirms that is permitted. Aggregate shapes can leak information.
-- **Keep the generator.** Save the script and the seed beside the model. Data that cannot be regenerated cannot be fixed when the model changes.
+- **Keep the generator.** The script copies itself and its settings, seed included, into `<folder>/generator/`. Keep that folder beside the model. Data that cannot be regenerated cannot be fixed when the model changes.
 - **Match types exactly.** A key generated as text against a numeric column fails quietly as an empty relationship.
 
 ## Check before you finish

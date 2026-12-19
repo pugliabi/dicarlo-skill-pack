@@ -11,7 +11,7 @@ Fix the model before adding instructions on top of it. Instructions that explain
 
 ## What to check
 
-Score each area 0 (absent), 1 (partial) or 2 (good), with evidence.
+Score each area 0, 1 or 2 with evidence, using the anchors in "Scoring" below so two reviews of the same model give the same number.
 
 1. **Shape.** Star schema: facts in the middle, dimensions around. Flag snowflaked dimensions, bidirectional relationships, many-to-many relationships and inactive relationships. Each one is a place where the same question can produce two numbers.
 2. **Names.** Tables, columns and measures use the words the business says out loud. No prefixes, abbreviations or source-system names. No two objects with near-identical names ("Sales", "Sales Amount", "Total Sales").
@@ -22,13 +22,36 @@ Score each area 0 (absent), 1 (partial) or 2 (good), with evidence.
 7. **Dates.** One marked date table, used by every fact.
 8. **Verified questions.** Is there a list of real business questions with their correct answers and the measures that produce them? Without it, nobody can tell whether the agent is right.
 
+Also note, without scoring them: measures with no format string (an agent will report 0.23 where the business says 23%), numeric keys and years left to sum by default, and whether row-level security will apply to the identity the agent runs as.
+
+## Scoring
+
+| Area | 0 | 1 | 2 |
+|---|---|---|---|
+| Shape | Not a star, or several bidirectional or many-to-many relationships | A star with one or two such relationships, a snowflaked dimension or an inactive relationship | Clean star, single-direction relationships |
+| Names | Mostly source-system or abbreviated names | Mostly business names; a few technical or look-alike names | All business names, none alike |
+| Descriptions | Fewer than a quarter of measures described | A quarter to nine in ten | Nine in ten or more, and they say when not to use it |
+| One way | Several concepts have competing measures nothing distinguishes | One concept does | One measure per concept, or the choice is documented |
+| Hidden plumbing | Keys and raw amounts visible | Some hidden | All hidden |
+| Scope | Many unrelated facts, no narrowing | Some narrowing | Sized or scoped for the agent's job |
+| Dates | No marked date table | Marked, but not every fact uses it, or a fact relates to it twice with no measure for the second date | One marked date table used by every fact |
+| Verified questions | None | A list without answers | Questions with answers and the measure for each |
+
+Give the count behind each score ("1 of 6 measures described: 0"). When a model sits between two anchors, take the lower and say why.
+
 ## Workflow
 
-1. **Read the model definition,** not just the diagram. Count objects with and without descriptions; list relationship types.
+1. **Read the model definition,** not just the diagram. For a model saved as TMDL, run `python scripts/model_inventory.py <Name>.SemanticModel`: it counts measures, tables and visible columns with and without descriptions, lists bidirectional, many-to-many and inactive relationships, key-like columns left visible, look-alike and technical-looking names, whether a date table is marked, and prints every measure's expression. Those names and counts are your evidence; the script does not score.
 2. **Run the stranger test.** Take five real business questions (ask for them, or derive them from report titles). For each, try to answer using only names and descriptions. Note where you had to guess.
 3. **Score** the eight areas with evidence.
 4. **Rank the fixes.** Order by how much each fix reduces guessing, not by how easy it is. Ambiguous measures and missing descriptions on the most-used measures usually come first.
-5. **Report.** Do not change the model unless asked.
+5. **Report.** Do not change the model unless asked. "Write instructions" and "is it ready" are not requests to edit the model: put proposed descriptions in your reply for the person to apply.
+
+## Match the size of the question
+
+"Is this model ready?" gets the full review. A narrow question ("the agent keeps choosing the wrong margin measure") gets a narrow answer: what the measures are, where the fix belongs, the fix drafted, and the stopgap they asked for. Add one line saying the model has other readiness gaps and offer the full review. Do not append a scorecard to an answer nobody asked to be scored.
+
+When the fix depends on a business choice (which of three measures is "the" margin), ask. If you draft instructions before the answer comes, leave that choice as a blank to fill, not as a default you picked.
 
 ## Report format
 

@@ -16,7 +16,7 @@ Dataflows are a good way to start: point, click, get a table. They become a cost
    - Its destination: lakehouse or warehouse, table name, update method (replace or append), and any column mapping.
    - Parameters and their values.
    - Each applied step, in order, with its name.
-3. **Flag what will not translate directly,** before writing any code:
+3. **Flag what will not translate directly,** before writing any code. Read `references/power-query-to-code.md` first: it lists what Power Query does quietly (culture-based parsing, error rows, case-sensitive text, how nulls compare, which duplicate is kept, join kinds) and what code must do to match. Then flag:
    - Connectors with no notebook equivalent, or on-premises sources reached through a gateway.
    - Steps that depend on Power Query behaviour (automatic type detection, locale-specific parsing, error rows silently removed).
    - Incremental refresh settings.
@@ -28,12 +28,15 @@ Dataflows are a good way to start: point, click, get a table. They become a cost
    - Date and number parsing: state the locale.
    - Row order: do not rely on it; sort explicitly where a step depended on it (for example "keep first row per group").
 6. **Write to a test location first.** Same table names, a separate schema or lakehouse. Do not write over the dataflow's output.
-7. **Run both, then compare each output table:**
+7. **Run both, then compare each output table** with `python scripts/compare_tables.py <dataflow output> <notebook output> --key <business key>`. It accepts CSV or Parquet, ignores row and column order, and reports:
    - Row count.
    - Column names and types.
    - Per column: null count, distinct count, and min, max and sum for numbers and dates.
-   - A full difference on the business key where counts match but values might not.
+   - A full difference on the business key: keys on one side only, duplicate keys, and which columns differ for which keys.
+   It exits 0 only when the tables are identical. Paste its verdict for each table into the report.
 8. **Report the comparison** and stop. Cut-over is the person's decision.
+
+**Compare what you deliver.** The comparison must be of output produced by the notebook you hand over, run as it is. If you prove equivalence for a look-alike (a pandas version of a Spark notebook, say) and deliver the other one, you have proved nothing about the delivered code: say so in those words, and do not include cut-over steps for code that has never run. When the target engine is not available where you are working, prefer delivering code you can run here plus a note on what changes for the target, over code you cannot run plus a twin.
 
 ## Comparison report
 
@@ -49,7 +52,8 @@ Explain every difference by naming the step that causes it. "Close enough" is no
 ## Rules
 
 - **Do not switch anything over.** Leave the dataflow running and its schedule untouched until the person says otherwise.
-- **Do not improve the logic during migration.** If a step looks wrong, reproduce it, prove equivalence, then propose the fix as a separate change. Mixing a migration with fixes makes differences impossible to explain.
+- **Do not improve the logic during migration.** If a step looks wrong, or the person asks for a fix along the way, reproduce the existing behaviour first and prove equivalence. Then deliver the fix as a separate change that is off until they confirm: a clearly named switch defaulting to the old behaviour, or a second version. Hand over both outputs (matching, and with the fix) and say which rows differ and what that does downstream. Mixing a migration with fixes makes differences impossible to explain, and a fix that is on by default means the first run in production already disagrees with the dataflow.
+- **Ship what the notebook needs.** If the notebook calls `compare_tables.py` or any other helper, put a copy beside it.
 - **Credentials stay out of the notebook.** Use connections, workspace identity or a secret store.
 - **Document as you go.** A markdown cell above each function saying which dataflow query it replaces.
 

@@ -58,7 +58,10 @@ weight: 1
 The reply states that body width plus margins must not exceed the page width.
 ```
 
-This layout is the one Claude Code's plugin evaluation command reads, so the same cases run by hand or in automation.
+This layout is the one Claude Code's plugin evaluation command reads, so the same cases run by hand or in automation. The format is strict, so let the scripts write and check it:
+
+- `python scripts/new_case.py <skill folder> <case-name> --prompt "..." --expected "..." --grader "..." --grader "..."` creates a case folder with the three kinds of file filled in. Add input files to the case's `files/` folder yourself.
+- `python scripts/check_cases.py <skill folder>` checks every case: names, the settings block, `case.yaml`, and each grader. It also warns about graders that read as opinion and about skills with fewer than three cases. Run it after writing or editing cases.
 
 ## Choosing cases
 
@@ -79,7 +82,11 @@ A grader is one statement that is plainly true or false of a result.
 - **Bad:** "The answer is high quality." Not checkable.
 - **Bad:** "Uses the skill." Tests the mechanism, not the outcome.
 
-Write graders about the result, not about how the agent got there, unless the process is the point (for example "asked for approval before building"). Two to four per case. A grader that passes with or without the skill tells you nothing; replace it.
+Write graders about the result, not about how the agent got there, unless the process is the point (for example "asked for approval before building"). Use as many as it takes to cover what matters in the case, usually two to five: if the input has four things that should be flagged and one that should not, each needs a grader, or a result that misses one still passes. A grader that passes with or without the skill tells you nothing; replace it.
+
+**Prove each trap.** Before you keep a trap case, work out what the easy, wrong approach would produce on your input and confirm that at least one grader fails on it. A rounding case whose numbers happen to come out right in naive arithmetic, or a "do not flag this" row that nothing would have flagged anyway, looks like a trap and catches nothing.
+
+**Do not grade what only the skill teaches.** A file name, a section title or a status word that the task itself never asks for will fail every run without the skill and tell you nothing about quality. Grade the substance: the right table is named, the unknown is marked, the code is unchanged.
 
 ## Running the tests
 

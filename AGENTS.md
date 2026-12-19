@@ -26,13 +26,20 @@ A pack of agent skills. Each skill is a folder under `skills/` holding one `SKIL
 4. Run:
 
    ```
-   python scripts/build_evals.py
+   python scripts/make_fixtures.py
+   python scripts/build_evals.py --prune
    python scripts/validate.py
    ```
+
+   A case that needs input files names a fixture (`"files": "<folder under scripts/fixtures>"`). Fixtures are written by `scripts/make_fixtures.py`; add new ones there, invented data only.
 
 5. If Claude Code is available, run `claude plugin validate .` on the marketplace and `claude plugin eval .` inside the skill's folder. Report what you ran and what it returned.
 
 `skills/<name>/evals/` is generated from `scripts/eval_cases.json`. Edit the JSON, not the generated files.
+
+Helper scripts, templates and reference files a skill needs live inside that skill's folder (`scripts/`, `assets/`, `references/`) so it still works when installed alone. Scripts use the Python standard library unless the skill says otherwise, read only, and print what they found.
+
+When a round of test runs is done, update `docs/test-results.md`, including the cases where the skill added nothing.
 
 ## Before calling something done
 

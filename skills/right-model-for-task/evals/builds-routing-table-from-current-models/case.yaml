@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: builds-routing-table-from-current-models
-expected_outcome: |
-  The agent asks which models are available, produces a dated routing table by tier with reasons, and includes an escalation rule.

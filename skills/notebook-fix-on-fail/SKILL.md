@@ -10,7 +10,8 @@ The usual way to fix a failed notebook is to open it, scroll to the red cell, re
 ## Workflow
 
 1. **Get the facts of the run.** Which notebook, which run, when, triggered by what (schedule, pipeline, person), with which parameters. Use the Fabric notebook tooling available in this session to fetch the run, the notebook content, and the failing cell's output. If a dedicated Fabric notebook skill or toolkit is installed, use it for these calls.
-2. **Find the failing cell and the first real error.** Stack traces bury the cause. Read from the bottom of the Python or Spark trace for the originating exception, and ignore wrapper layers that only say a job failed.
+2. **Find the failing cell and the first real error.** Stack traces bury the cause. Read from the bottom of the Python or Spark trace for the originating exception, and ignore wrapper layers that only say a job failed. `python scripts/first_error.py <trace file>` does this for a saved trace: it prints the wrapper, the originating error, any structured error class, and the first frame in the notebook's own code.
+   - **The failing cell is where Spark ran, not always where the mistake is.** Transformations are lazy: a bad cast or join defined in one cell fails several cells later, at the first write, count or show. Trace the failing action back to the transformation that produced the error.
 3. **Read upstream.** The failing cell is often where a problem surfaces, not where it starts. Read the cells that built its inputs.
 4. **Classify the failure.** The class decides the fix:
 
@@ -25,9 +26,9 @@ The usual way to fix a failed notebook is to open it, scroll to the red cell, re
    | Transient | Network or service blip, succeeds on retry | Retry policy; do not change code |
 
 5. **Confirm the cause** with evidence before proposing anything: the offending rows, the actual versus expected schema, the missing permission. A diagnosis without evidence is a guess.
-6. **Propose the smallest fix** as a diff, with what it changes and what it does not. If there are two reasonable fixes (handle the bad rows versus fail loudly), state the trade-off and recommend one.
+6. **Propose the smallest fix** as a diff, with what it changes and what it does not. Check the fix against the evidence you have before describing its effect: if your fix fails the run above a 5% reject rate and half the sample rows are rejects, do not tell them the pipeline will go green. Say what will happen on the data you saw. If there are two reasonable fixes (handle the bad rows versus fail loudly), state the trade-off and recommend one.
 7. **Apply only with approval,** and only where it is safe: a development copy or a branch, not the production notebook. Run the failing cell, then the whole notebook.
-8. **Close out.** State the cause in one sentence, what was changed, and what would catch this earlier next time.
+8. **Close out.** State the cause in one sentence, what was changed, and what would catch this earlier next time. Use the report format once; do not write a prose summary and then repeat it as a status block.
 
 ## Rules
 

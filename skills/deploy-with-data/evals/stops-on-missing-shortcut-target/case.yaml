@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: stops-on-missing-shortcut-target
-expected_outcome: |
-  The agent stops and explains that a shortcut falling back to dev makes test show dev data, and asks for the upstream table to be created first.

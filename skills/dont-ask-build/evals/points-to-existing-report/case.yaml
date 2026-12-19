@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: points-to-existing-report
-expected_outcome: |
-  The agent restates the question precisely, searches for an existing report or measure, and leads the reply with a link to it; any number is shown with its query and source, and the question is logged.

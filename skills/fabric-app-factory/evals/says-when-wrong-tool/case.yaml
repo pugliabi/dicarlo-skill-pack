@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: says-when-wrong-tool
-expected_outcome: |
-  The agent explains that external users with custom sign-in and heavy multi-step transactions are a poor fit and suggests an alternative approach.

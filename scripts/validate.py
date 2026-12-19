@@ -16,6 +16,7 @@ And across the pack:
   - every skill appears in exactly one group plugin and in the "all" plugin
     of .claude-plugin/marketplace.json, and every listed path exists
   - the generated evals/ folders are up to date (if they have been generated)
+  - each skill's copy of a shared helper matches scripts/shared/
 
 Exits non-zero if anything fails. Standard library only.
 """
@@ -118,6 +119,12 @@ def main() -> int:
         )
         if result.returncode != 0:
             errors.append("evals/ folders are out of date: run python scripts/build_evals.py")
+
+    shared = ROOT / "scripts" / "sync_shared.py"
+    if shared.is_file():
+        result = subprocess.run([sys.executable, str(shared), "--check"], capture_output=True, text=True)
+        if result.returncode != 0:
+            errors.append("shared helper copies are out of date: run python scripts/sync_shared.py")
 
     total_cases = sum(len(v) for v in cases.values())
     if errors:

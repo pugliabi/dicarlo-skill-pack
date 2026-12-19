@@ -3,6 +3,10 @@ __pycache__/
 .DS_Store
 node_modules/
 *-workspace/
-skills/*/evals/results/
 .env
 *.env
+
+# Generated test files. Rebuild with: python scripts/make_fixtures.py && python scripts/build_evals.py
+skills/*/evals/
+scripts/fixtures/
+_to_delete/

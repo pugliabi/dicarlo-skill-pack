@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: warns-against-reporting-on-app-tables
-expected_outcome: |
-  The agent advises against pointing reports at many operational tables directly and proposes a star schema via views, explaining why.

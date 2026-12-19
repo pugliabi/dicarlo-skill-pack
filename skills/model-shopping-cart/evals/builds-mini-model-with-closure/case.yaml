@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: builds-mini-model-with-closure
-expected_outcome: |
-  A mini model containing the chosen measures plus their dependencies, a receipt of what was added and why, tables pointing at the master's source, and values verified against the master.

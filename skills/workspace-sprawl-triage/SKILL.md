@@ -17,7 +17,7 @@ Give people the ability to create workspaces and in two years there are three hu
    - Last activity: most recent refresh, edit and view.
    - Whether anything is shared out, published as an app, or used by items in another workspace.
    Use the admin inventory and activity interfaces available in this session; check current documentation for the calls.
-3. **Classify each workspace** (rules below).
+3. **Classify each workspace** (rules below). With the inventory saved as JSON, run `python scripts/classify_workspaces.py <inventory> --as-of <date>` so the rules are applied the same way to every workspace. It prints a class and the evidence for each, and adds flags that change the recommendation: `feeds-others` (another workspace reads from it), `refresh-only` (something scheduled still runs though nobody opens it), `yearly-pattern` (viewed in the same months each year) and `no-domain`. Its docstring lists the fields it reads; map the export's field names to those first.
 4. **Propose an owner and a domain** for each, with the reason.
 5. **Recommend one action each.**
 6. **Report,** sorted so the riskiest are first.
@@ -74,7 +74,10 @@ By department: Finance 44 workspaces, proposed lead <name>; 31 have no domain
 ## Rules
 
 - **Read only. Never delete, archive or reassign automatically.** This skill produces a proposal. Deleting the wrong workspace is not recoverable in any useful sense.
-- **"Dormant" is not "unused".** Year-end and annual content looks dormant for eleven months. Check for a yearly pattern before recommending archive.
+- **"Dormant" is not "unused".** Year-end and annual content looks dormant for eleven months. Check for a yearly pattern before recommending archive. A workspace nobody opens may still refresh every night and feed six others: check what reads from it before treating view dates as the whole story.
+- **Quote the evidence, not the threshold.** "Last edited 64 days ago" is a fact from the inventory. "No edits in 90 days" is a claim, and it is false for a workspace edited 64 days ago. Write the number you read.
+- **Empty is not automatically safe.** A workspace with no items may have been created last week for a project that starts Monday. Empty ones are "confirm then remove" like the rest: say who to confirm with.
+- **Answer the question that was asked.** Asked about the workspaces nobody has opened in 90 days, report on those, with the ones that must not be touched called out first. Mention in a line that the wider inventory has other problems (orphans, personal workspaces others depend on) and offer the full triage; do not deliver 42 rows for a question about 18.
 - **Archive before delete,** with a date and a notice to the last known contacts.
 - **Sprawl is a symptom.** If people create workspaces because there is no clear place for their work, say so; the lasting fix is a workspace strategy, not a cleanup.
 

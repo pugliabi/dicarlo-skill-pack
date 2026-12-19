@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: converts-and-compares
-expected_outcome: |
-  A notebook with one function per query keeping the original step names, written to a test location, with a comparison of each output table against the dataflow's output and the dataflow left running.

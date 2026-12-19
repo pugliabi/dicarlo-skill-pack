@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: requires-evidence-for-claims
-expected_outcome: |
-  The agent does not award a high score without evidence and asks to see the owner list.

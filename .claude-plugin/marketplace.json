@@ -22,6 +22,7 @@
         "./skills/render-before-data",
         "./skills/flyout-menus",
         "./skills/script-visual-converter",
+        "./skills/report-grill-me",
         "./skills/osi-to-model",
         "./skills/empty-model-fake-data",
         "./skills/model-shopping-cart",
@@ -70,7 +71,8 @@
         "./skills/theme-first-styling",
         "./skills/render-before-data",
         "./skills/flyout-menus",
-        "./skills/script-visual-converter"
+        "./skills/script-visual-converter",
+        "./skills/report-grill-me"
       ]
     },
     {

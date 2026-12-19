@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: writes-cases-in-layout
-expected_outcome: |
-  Test cases written under the skill's evals folder in the documented layout, including a trap and a near miss, with checkable graders and a plan to run with and without the skill using fresh agents.

@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: fixes-model-before-instructions
-expected_outcome: |
-  The agent recommends fixing the model first, by describing or consolidating the margin measures, before relying on agent instructions.

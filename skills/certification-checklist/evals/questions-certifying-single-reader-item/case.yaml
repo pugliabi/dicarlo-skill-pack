@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: questions-certifying-single-reader-item
-expected_outcome: |
-  The agent explains that certification adds little for an item with one named reader and asks whether to continue.

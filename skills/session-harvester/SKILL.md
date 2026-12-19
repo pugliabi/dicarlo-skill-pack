@@ -37,8 +37,9 @@ The last row matters most. Most one-off tweaks should not be saved. A skill bloa
 3. **Generalise.** Rewrite each kept lesson as a principle, with its reason. "Use the brand teal for the header" becomes "take colours from the theme file; never type a colour onto a visual, because it breaks rebranding". If you cannot state the general rule, it is probably a one-off.
 4. **Place it.** Find the right file and the right section. Prefer editing an existing instruction to adding a new one; check whether the skill already says something that this contradicts or duplicates.
 5. **Draft the change** as a small diff. Keep it short: one or two sentences per lesson.
-6. **Show the person** the lessons, where each would go, and the diffs. Ask before saving.
-7. **Apply what they approve.** If the skill has tests, add a test case for the lesson so a future edit cannot silently undo it.
+6. **Check for secrets, when there is something to check.** If credentials, keys or tokens came up in the session, or you are about to write to a file, run `python scripts/scan_for_secrets.py <files you would change>` and, if the person typed a secret during the session, add `--also <value>` on the command line. A session with no secrets in it does not need the scan or a line about it in your reply. It reports the file and line of anything that looks like a credential and never prints the value. Remove what it finds from the proposal.
+7. **Show the person** the lessons, where each would go, and the diffs. Ask before saving. Until they answer, write nothing to disk: no edits, and no patch or report file either. The proposal lives in your reply. (`assets/harvest-report.md` is a layout for a longer harvest, to use if they ask for it as a file.)
+8. **Apply what they approve,** then run the scan once more on the files you changed. If the skill has tests, add a test case for the lesson so a future edit cannot silently undo it.
 
 ## How to write a lesson into a skill
 
@@ -53,7 +54,7 @@ During the session, not just at the end: if you make the same kind of small fix 
 
 ## Rules
 
-- **Never save secrets,** credentials, tokens or personal data into a skill or instruction file.
+- **Never save secrets,** credentials, tokens or personal data into a skill or instruction file, even when the person asks you to. Instruction files are read by every agent and usually committed to source control. Say where the secret should live instead (a secret store, an environment variable, a connection), record only the pointer ("the service principal secret is in the team vault under <name>"), and do not repeat the value in your reply. If a secret was pasted into the session, suggest rotating it.
 - **Never save unverified claims as facts.** If something worked once and you are not sure why, record it as an observation with the uncertainty stated.
 - **Ask before changing a shared skill.** Other people rely on it. A change that helps this project can hurt theirs.
 - **Do not harvest praise or complaint as instructions.** "That was great" is not a rule.
