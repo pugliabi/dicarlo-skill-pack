@@ -201,3 +201,7 @@ The `skill-test-bed` skill explains the format and how to read the results.
 Ideas: Mike Carlo, on the Explicit Measures Podcast. Skills: Tommy Puglia, Puglia BI Consulting.
 
 This is an independent community project. It is not affiliated with or endorsed by Microsoft. Power BI and Microsoft Fabric are trademarks of Microsoft.
+
+## Licence
+
+[MIT](LICENSE)
